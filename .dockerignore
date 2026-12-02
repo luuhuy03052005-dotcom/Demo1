@@ -1,0 +1,9 @@
+.agents
+.git
+.github
+.superpowers
+**/dist
+**/node_modules
+coverage
+.env
+*.log

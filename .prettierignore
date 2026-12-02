@@ -1,0 +1,6 @@
+.agents/
+.superpowers/
+node_modules/
+dist/
+coverage/
+pnpm-lock.yaml

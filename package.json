@@ -1,0 +1,30 @@
+{
+  "name": "codementor-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "pnpm": ">=10.23.0 <11"
+  },
+  "scripts": {
+    "build": "pnpm --filter @codementor/contracts build && pnpm --filter @codementor/analyzers build && pnpm --filter @codementor/patch-engine build && pnpm --filter @codementor/ai build && pnpm --filter @codementor/analyzer-worker build && pnpm --filter @codementor/api build && pnpm --filter @codementor/web build",
+    "dev": "pnpm --parallel --filter @codementor/api --filter @codementor/web dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "pretest": "pnpm --filter @codementor/contracts build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

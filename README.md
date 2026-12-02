@@ -19,3 +19,48 @@ Bạn là Senior Full-stack Engineer, Software Architect, UI/UX Engineer và QA 
 | 5 | prompts/runtime-gemini | System prompt trong ứng dụng |
 Mở repository trong Cursor, Claude Code, Codex hoặc IDE AI khác; copy thư mục tài liệu vào root. Dán Master Prompt, sau đó lần lượt dán prompt stage. Không yêu cầu agent làm tất cả một lần. Các prompt runtime không phải prompt dựng ứng dụng.
 
+## Trạng thái triển khai hiện tại
+
+Stage 1 (Foundation) đã được khởi tạo trong repository này. Đây chưa phải MVP hoàn chỉnh.
+
+| Hạng mục | Trạng thái |
+|---|---|
+| pnpm monorepo, TypeScript strict, lockfile | Đã triển khai |
+| Shared Zod contracts + OpenAPI components | Đã triển khai và có unit test |
+| API config, health, guest session TTL foundation | Đã triển khai và có integration test |
+| Landing React/Vite tối giản | Đã triển khai và có render test |
+| ESLint analyzer/review pipeline | Chưa triển khai — Stage 3 |
+| Workspace/editor/issues/diff | Chưa triển khai — Stage 2/5 |
+| Gemini SDK và gọi API thật | Chưa triển khai — Stage 4 |
+| P1 auth/history/PostgreSQL | Ngoài phạm vi hiện tại |
+
+### Yêu cầu môi trường
+
+- Node.js `24.11.1` (xem `.nvmrc`)
+- pnpm `10.23.0`
+
+### Chạy local
+
+```powershell
+Copy-Item .env.example .env
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+- Web: `http://localhost:5173`
+- API live: `http://localhost:3000/api/v1/health/live`
+- OpenAPI UI: `http://localhost:3000/api/docs`
+
+Không điền `GEMINI_API_KEY` ở Stage 1. Không dùng tiền tố `VITE_` cho secret server.
+
+### Kiểm tra
+
+```powershell
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+Docker Compose là skeleton bàn giao. Service `analyzer-worker` chỉ nằm trong profile `stage3` và chưa có pipeline ESLint; không dùng profile đó như bằng chứng analyzer đã hoạt động.
+
